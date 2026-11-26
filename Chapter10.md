@@ -249,7 +249,7 @@ We turn next to the case $m=p^\alpha$, where $p$ is an odd prime and $\alpha \ge
 $p^\alpha$ it is natural to consider as candidates the primitive roots mod $p$. Let $g$ be such a primitive root and 
 let us ask whether $g$ might also be a primitive root mod $p^2$. Now $g^{p-1} \equiv 1 \pmod{p}$ and, since 
 $\varphi(p^2) = p(p-1) \gt p-1$, this $g$ will certainly not be a primitive root mod $p^2$ if 
-$g^{p-1} \equiv 1 \pmod{p^2}$. Therefor the relation
+$g^{p-1} \equiv 1 \pmod{p^2}$. Therefore the relation
 
 $$
 g^{p-1} \not \equiv 1 \pmod{p^2}
