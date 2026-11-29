@@ -739,7 +739,7 @@ hence $f \le \varphi(2^\alpha)/2 = 2^{\alpha-2}$. Therefore $\beta \le \alpha-2$
 Raise both members of the equation $5 = 1 + 2^2$ to the $f = 2^\beta$ power to obtain
 
 $$
-5^f = (1 + 2^2)^{2^\beta} = 1 + 2^{\beta+2} + r 2^{\beta+3} = 1 + 2^{\beta+2} = 1 + 2^{\beta+2}(1+2r)
+5^f = (1 + 2^2)^{2^\beta} = 1 + 2^{\beta+2} + r 2^{\beta+3} = 1 + 2^{\beta+2}(1+2r)
 $$
 
 where $r$ is an integer. Hence $5^f - 1 = 2^{\beta+2}t$ where $t$ is odd. But $2^\alpha | (5^f-1)$ so 
