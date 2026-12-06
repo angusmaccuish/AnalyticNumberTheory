@@ -690,7 +690,7 @@ $$
 \chi_h(n) = 
   \begin{cases}
     e^{2 \pi i h b(n) / \varphi(p^\alpha)} & \text{ if } p \nmid n \qquad(21)\\
-    0                                      & \text{ if } n|p
+    0                                      & \text{ if } p\: | \: n
   \end{cases}
 $$
 
