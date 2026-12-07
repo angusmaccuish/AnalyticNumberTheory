@@ -126,7 +126,7 @@ $$
 \exp_m(a^k) = \frac{\exp_m(a)}{(k,f)}
 $$
 
-In particular, $exp_m(a^k) = \exp_m(a)$ if, and only if, $(k,f)=1$.
+In particular, $\exp_m(a^k) = \exp_m(a)$ if, and only if, $(k,f)=1$.
 
 PROOF. The exponent of $a^k$ is the smallest positive $x$ such that
 
