@@ -84,6 +84,129 @@ Example 4. The series $\sum{n^{-n} n^{-s}}$ converges absolutely for every $s$ s
 
 ## 11.3 The function defined by a Dirichlet series
 
+Assume that $\sum{ f(n) n^{-s}}$ converges absolutely for $\sigma \gt \sigma_a$ and let $F(s)$ denote the sum function 
+
+$$
+F(s) = \sum\limits_{n=1}^\infty{ \frac{f(n)}{n^{-s}} } \text{ for } \sigma \gt \sigma_a \qquad (4)
+$$
+
+This section derives some properties of $F(s)$. First we prove the following lemma.
+
+**Lemma 1** If $N \ge 1$ and $\sigma \ge c \ge \sigma_a$ we have
+
+$$
+\left| \sum\limits_{n=N}^\infty{ f(n) n^{-s}} \right| \le N^{-(\sigma-c)}  \sum\limits_{n=N}^\infty{ f(n) n^{-c}}
+$$
+
+PROOF. We have
+
+$$
+\begin{align*}
+\left| \sum\limits_{n=N}^\infty{ f(n) n^{-s}} \right| & \le \sum\limits_{n=N}^\infty{ |f(n)| n^{-s}}
+                                                        =   \sum\limits_{n=N}^\infty{ |f(n)| n^{-c} n^{-(\sigma-c)}} \\
+                                                      & \le N^{-(\sigma-c)} \sum\limits_{n=N}^\infty{ |f(n)| n^{-c}}
+\end{align*}
+$$
+
+$\square$
+
+The next theorem describes the behaviour of $F(s)$ as $\sigma \to +\infty$.
+
+**Theorem 11.2** If $F(s)$ is given by (4), then
+
+$$
+\lim_{\sigma \to +\infty} F(\sigma + it) = f(1)
+$$
+
+uniformly for $-\infty \lt t \lt +\infty$.
+
+PROOF. Since $F(s) = f(1) + \sum\limits_{n=2}^\infty{ f(n) n^{-s} }$ we need only prove that the second term tends to 
+$0$ as $\sigma \to +\infty$. Choose $c \gt \sigma_a$. Then for $\sigma \ge c$ the lemma implies
+
+$$
+\left| \sum\limits_{n=2}^\infty{ \frac{f(n)}{n^s} } \right| 
+    \le 2^{-(\sigma-c)} \sum\limits_{n=2}^\infty{ |f(n)| n^{-c}}
+        = \frac{A}{2^\sigma}
+$$
+
+where $A$ is independent of $\sigma$ and $t$. Since $A/2^\sigma \to 0$ as $\sigma \to +\infty$ this proves the theorem.
+
+EXAMPLES $\zeta(\sigma + it) \to 1$ and $L(\sigma + it, \chi) \to 1$ as $\sigma \to +\infty$.
+
+We prove next that all the coefficients are uniquely determined by the sum function.
+
+**Theorem 11.3** Uniqueness theorem. Given two Dirichlet series
+
+$$
+F(s) = \sum\limits_{n=1}^\infty{ \frac{f(n)}{n^s}} \text{ and } G(s) = \sum\limits_{n=1}^\infty{ \frac{g(n)}{n^s}} 
+$$
+
+both absolutely converge for $\sigma \gt \sigma_a$. If $F(s)=G(s)$ for each $s$ in an infinite sequence $\{s_k\}$ 
+such that $\sigma_k \to +\infty$ as $k \to \infty$, then $f(n)=g(n)$ for every $n$.
+
+PROOF. Let $h(n)=f(n)-g(n)$ and let $H(s)=F(s)-G(s)$. Then $H(s_k)=0$ for each $k$. To prove that $h(n)=0$ for all $n$ 
+we assume that $h(n) \ne 0$ for some $n$ and obtain a contradiction.
+
+Let $N$ be the smallest integer for which $h(n) \ne 0$. Then
+
+$$
+H(s) = \sum\limits_{n=N}^\infty{ \frac{h(n)}{n^s} } = \frac{h(N)}{N^s} + \sum\limits_{n=N+1}^\infty{ \frac{h(n)}{n^s} }
+$$
+
+Hence
+
+$$
+h(N) = N^s H(s) - N^s \sum\limits_{n=N+1}^\infty{ \frac{h(n)}{n^s} }
+$$
+
+Putting $s=s_k$ we have $H(s_k)=0$ hence
+
+$$
+h(N) = -N^{s_k} \sum\limits_{n=N+1}^\infty{ \frac{h(n)}{n^{s_k}} }
+$$
+
+Choose $k$ so that $\sigma_k \gt c$ where $c \gt \sigma_a$. Then Lemma 1 implies
+
+$$
+|h(N)| \le N^{\sigma_k}(N+1)^{-(\sigma_k-c)} \sum\limits_{n=N+1}^\infty{ |h(n)| n^{-c} } 
+       =   \left( \frac{N}{N+1} \right)^{\sigma_k} A
+$$
+
+where $A$ is independent of $k$. Letting $k \to \infty$ we find $(N/(N+1))^{\sigma_k} \to 0$ so $h(N)=0$, a 
+contradiction.
+
+The uniqueness theorem implies the existence of a half-plane in which a Dirichlet series does not vanish (unless, of 
+course, the series vanishes identically). 
+
+**Theorem 11.4** Let $F(s)=\sum{ f(n) n^{-s} }$ and assume that $F(s) \ne 0$ for some $s$ with $\sigma \gt \sigma_a$. 
+Then there is a half-plane $\sigma \gt c \ge \sigma_a$ in which $F(s)$ is never zero.
+
+PROOF. Assume no such half-plane exists. Then for every $k = 1,2, \ldots$ there is a point $s_k$ with $\sigma_k \gt k$ 
+such that $F(s_k)=0$. Since $\sigma_k \to +\infty$ as $k \to \infty$ the uniqueness theorem shows that $f(n)=0$ for all 
+$n$, contradicting the hypothesis that $F(s) \ne 0$ for some $s$. $\square$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ## 11.4 Multiplication of Dirichlet series
 
 ## 11.5 Euler products
