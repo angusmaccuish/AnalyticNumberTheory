@@ -185,29 +185,133 @@ PROOF. Assume no such half-plane exists. Then for every $k = 1,2, \ldots$ there 
 such that $F(s_k)=0$. Since $\sigma_k \to +\infty$ as $k \to \infty$ the uniqueness theorem shows that $f(n)=0$ for all 
 $n$, contradicting the hypothesis that $F(s) \ne 0$ for some $s$. $\square$
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ## 11.4 Multiplication of Dirichlet series
+
+The next theorem relates products of Dirichlet series with the Dirichlet convolution of their coefficients.
+
+**Theorem 11.5** Given two functions $F(s)$ and $G(s)$ represented by Dirichlet series,
+
+$$
+F(s) = \sum\limits_{n=1}^\infty{ \frac{f(n)}{n^s} } \text{ for } \sigma \gt a,
+$$
+
+and
+
+$$
+G(s) = \sum\limits_{n=1}^\infty{ \frac{g(n)}{n^s} } \text{ for } \sigma \gt b
+$$
+
+Then in the half-plane where both series converge absolutely we have
+
+$$
+F(s)G(s) = \sum\limits_{n=1}^\infty{ \frac{h(n)}{n^s} } \qquad (5)
+$$
+
+where $h=f*g$, the Dirichlet convolution of $f$ and $g$:
+
+$$
+h(n) = \sum\limits_{d|n}{ f(d) g\left(\frac{n}{d}\right) }
+$$
+
+Conversely, if $F(s)G(s) = \sum{ \alpha(n) n^{-s} }$ for all $s$ in a sequence $\{s_k\}$ with $\sigma_k \to +\infty$ as 
+$k \to \infty$ then $\alpha = f*g$
+
+PROOF. For any $s$ for which both series converge absolutely we have
+
+$$
+F(s)G(s) = \sum\limits_{n=1}^\infty{ f(n) n^{-s} } \sum\limits_{m=1}^\infty{ g(m) m^{-s} }
+         = \sum\limits_{n=1}^\infty{ \sum\limits_{m=1}^\infty{ f(n)g(m) (mn)^{-s} } }
+$$
+
+Because of absolute convergence we can multiply these series together and rearrange the terms in any way we please 
+without altering the sum. Collect together those terms for which $mn$ is constant, say $mn=k$. The possible values of 
+$k$ are $1, 2, \ldots$, hence
+
+$$
+F(s)G(s) = \sum\limits_{k=1}^\infty{ \left( \sum\limits_{mn=k} { f(n)g(m) } \right) k^{-s} }
+         = \sum\limits_{k=1}^\infty{ h(k) k^{-s} }
+$$
+
+where $h(k) = \sum_{mn=k}{ f(n)g(m) } = (f*g)(k)$. This proves the first assertion, and the second follows from the 
+uniqueness theorem. $\square$
+
+EXAMPLE 1 Both series $\sum{ n^{-s} }$ and $\sum{ \mu(n) n^{-s} }$ converge absolutely for $\sigma \gt 1$. Taking 
+$f(n)=1$ and $g(n)=\mu(n)$ in (5) we find $h(n)=[1/n]$, so 
+
+$$
+\zeta(s) \sum\limits_{n=1}^\infty{ \frac{\mu(n)}{n^s} } = 1 \text{ if } \sigma \gt 1
+$$
+
+In particular, this shows that $\zeta(s) \ne 0$ for $\sigma \gt 1$ and that 
+
+$$
+\sum\limits_{n=1}^\infty{ \frac{\mu(n)}{n^s} } = \frac{1}{\zeta(s)} \text{ if } \sigma \gt 1
+$$
+
+EXAMPLE 2 More generally, assume $f(1) \ne 0$ and let $g=f^{-1}$, the Dirichlet inverse of $f$. Then in any half-plane 
+where both series $F(s)=\sum{ f(n) n^{-s} }$ and $G(s)=\sum{ g(n) n^{-s} }$ converge absolutely we have $F(s) \ne 0$ 
+and $G(s) = 1/F(s)$.
+
+EXAMPLE 3 Assume $F(s) = \sum{ f(n) n^{-s} }$ converges absolutely for $\sigma \gt \sigma_a$. If $f$ is completely 
+multiplicative and we have $f^{-1}(n) = mu(n)f(n)$. Since $|f^{-1}(n)| \le |f(n)|$ the series 
+$\sum{ \mu(n) f(n) n^{-s} }$ also converges absolutely for $\sigma \gt \sigma_a$ and we have
+
+$$
+\sum\limits_{n=1}^\infty{ \frac{\mu(n)f(n)}{n^s} } = \frac{1}{F(s)} \text{ if } \sigma \gt \sigma_a
+$$
+
+In particular for every Dirichlet character $\chi$ we have
+
+$$
+\sum\limits_{n=1}^\infty{ \frac{\mu(n)\chi(n)}{n^s} } = \frac{1}{L(s,\chi)} \text{ if } \sigma \gt 1
+$$
+
+EXAMPLE 4 Take $f(n)=$ and $g(n)=\varphi(n)$, Euler's totient. Since $\varphi(n) \le n$ the series 
+$\sum{ \varphi(n) n^{-s} }$ converges absolutely for $\sigma \gt 2$. Also $h(n) = \sum_{d|n}{ \varphi(d) } = n$ so (5) 
+gives us
+
+$$
+\zeta(s) \sum\limits_{n=1}^\infty{ \frac{\varphi(n)}{n^s} } = \sum\limits_{n=1}^\infty{ \frac{n}{n^s} } 
+                                                            = \zeta(s-1) \text{ if } \sigma \gt 2
+$$
+
+Therefore
+
+$$
+\sum\limits_{n=1}^\infty{ \frac{\varphi(n)}{n^s} } = \frac{\zeta(s-1)}{\zeta(s)} \text{ if } \sigma \gt 2
+$$
+
+EXAMPLE 5 Take $f(n)=1$ and $g(n)=n^\alpha$. Then $h(n) = \sum_{d|n}{ d^\alpha } = \sigma_\alpha(n)$, and (5) gives us 
+
+$$
+\zeta(s) \zeta(s-\alpha) = \sum\limits_{n=1}^\infty{ \frac{\sigma_\alpha(n)}{n^s} } 
+                          \text{ if } \sigma \gt \max\{1,1+\Re(\alpha)\}
+$$
+
+EXAMPLE 6 Take $f(n)=1$ and $g(n)=\lambda(n)$, Liouville's function. Then
+
+$$
+h(n) = \sum\limits_{d|n}{ \lambda(d) } = 
+    \begin{cases}
+        1 & \text{ if } n=m^2 \text{ for some } m \\
+        0 & \text{ otherwise }
+    \end{cases}
+$$
+
+so (5) gives us
+
+$$
+\zeta(s) \sum\limits_{n=1}^\infty \frac{\lambda(n)}{n^s} 
+    = \sum\limits_{\substack{n=1 \\ n = \text{ square }}} \frac{1}{n^s}
+    = \sum\limits_{m=1}^\infty{ \frac{1}{m^{2s}} }
+    = \zeta(2s)
+$$
+
+Hence
+
+$$
+\sum\limits_{n=1}{ \frac{\lambda(n)}{n^s} } = \frac{\zeta(2s)}{\zeta(s)} \text{ if } \sigma \gt 1
+$$
 
 ## 11.5 Euler products
 
