@@ -315,6 +315,135 @@ $$
 
 ## 11.5 Euler products
 
+The next theorem, discovered by Euler in 1737, is sometimes called the analytic version of the fundamental theorem of 
+arithmetic.
+
+**Theorem 11.6** Let $f$ be a multiplicative arithmetical function such that the series $\sum{ f(n) }$ is absolutely 
+convergent. Then the sum of the series can be expressed as an absolutely convergent infinite product,
+
+$$
+\sum\limits_{n=1}^\infty{ f(n) } = \prod_p{ \{ 1 + f(p) + f(p^2) + \cdots \} } \qquad (6)
+$$
+
+extended over all the primes. If $f$ is completely multiplicative, the product simplifies and we have
+
+$$
+\sum\limits_{n=1}^\infty{ f(n) } = \prod_p{ \frac{1}{1-f(p)} } \qquad (7)
+$$
+
+*Note.* In each case the product is called the *Euler product* of the series.
+
+PROOF. Consider the finite product
+
+$$
+P(x) = \prod_{p \le x}{ \{ 1 + f(p) + f(p^2) + \cdots \} }
+$$
+
+extended over all the primes $p \le x$. Since this is the product of a finite number of absolutely convergent series we 
+can multiply the series and rearrange the terms in any fashion without altering the sum. A typical term is of the form 
+
+$$
+f(p_1^{a_1}) f(p_2^{a_2}) \cdots f(p_r^{a_r}) = f(p_1^{a_1} p_2^{a_2} \cdots p_r^{a_r})
+$$
+
+since $f$ is multiplicative. By the fundamental theorem of arithmetic we can write 
+
+$$
+P(x) = \sum\limits_{n \in A}{ f(n) }
+$$
+
+where $A$ consists of those $n$ having all their prime factors $\le x$. Therefore
+
+$$
+\sum\limits_{n=1}^\infty{ f(n) } - P(x) = \sum\limits_{n \in B}{ f(n) }
+$$
+
+where $B$ is the set of $n$ having at least one prime factor $\gt x$. Therefore 
+
+$$
+\left| \sum\limits_{n=1}^\infty{ f(n) } - P(x) \right| \le \sum\limits_{n \in B}{ |f(n)| }
+                                                       \le \sum\limits_{n \gt x}{ |f(n)| }
+$$
+
+As $x \to \infty$ the last sum of the right $\to 0$ since $\sum{ |f(n)| }$ is convergent. Hence 
+$P(x) \to \sum{ f(n) }$ as $x \to \infty$.
+
+Now an infinite product of the form $\prod{ (1+a_n) }$ converges absolutely whenever the corresponding series 
+$\sum{ a_n }$ converges absolutely. In this case we have
+
+$$
+\sum\limits_{p \le x}{ |f(p) + f(p^2) + \cdots| } \le \sum\limits_{p \le x}{ |f(p)| + |f(p^2)| + \cdots| }
+                                                  \le \sum\limits_{n=2}^\infty{ |f(n)| }
+$$
+
+Since all the partial sums are bounded, the series of positive terms
+
+$$
+\sum\limits_p{ |f(p) + f(p^2) + \cdots| }
+$$
+
+converges, and this implies absolute convergence of the product in (6).
+
+Finally, when $f$ is completely multiplicative we have $f(p^n) = f(p)^n$ and each series on the right of (6) is a 
+convergent geometric series with sum $(1-f(p))^{-1}$. $\square$
+
+Applying Theorem 11.6 to absolutely convergent Dirichlet series we immediately obtain:
+
+**Theorem 11.7** Assume $\sum{ f(n) n^{-s} }$ converges absolutely for $\sigma \gt \sigma_a$. If $f$ is multiplicative 
+we have
+
+$$
+\sum\limits_{n=1}^\infty{ \frac{f(n)}{n^s} } = 
+    \prod_p{ \left\{ 1 + \frac{f(p)}{p^s} + \frac{f(p^2)}{p^{2s}} + \cdots \right\} } \text{ if } \sigma \gt \sigma_a
+    \qquad (8)
+$$
+
+and if $f$ is completely multiplicative we have
+
+$$
+\sum\limits_{n=1}^\infty{ \frac{f(n)}{n^s} } = \prod_p{ \frac{1}{1 - f(p) p^{-s}} } \text{ if } \sigma \gt \sigma_a
+$$
+
+It should be noted that the general term of the product in (8) is the Bell series $f_p(x)$ for the function $f$ with 
+$x=p^{-s}$. (See Section 2.16)
+
+EXAMPLES Taking $f(n)=1, \mu(n), \varphi(n), \sigma_\alpha(n), \lambda(n) \text{ and } \chi(n)$, respectively, we 
+obtain the following Euler products
+
+$$
+\begin{align*}
+\zeta(s)                    &= \sum\limits_{n=1}^\infty{ \frac{1}{n^s} } 
+                             = \prod_p{ \frac{1}{1-p^{-s}} } 
+                               \text{ if } \sigma \gt 1 \\
+\frac{1}{\zeta(s)}          &= \sum\limits_{n=1}^\infty{ \frac{\mu(n)}{n^s} } 
+                             = \prod_p{ (1-p^{-s}) } 
+                               \text{ if } \sigma \gt 1 \\
+\frac{\zeta(s-1)}{\zeta(s)} &= \sum\limits_{n=1}^\infty{ \frac{\varphi(n)}{n^s} } 
+                             = \prod_p{ \frac{1-p^{-s}}{1-p^{1-s}} } 
+                               \text{ if } \sigma \gt 2 \\
+\zeta(s)\zeta(s-\alpha) = \sum\limits_{n=1}^\infty{ \frac{\sigma_\alpha(n)}{n^s} } 
+                            &= \prod_p{ \frac{1}{(1-p^{-s})(1-p^{\alpha-s})} } 
+                               \text{ if } \sigma \gt \max{\{1, 1+\Re(\alpha)\}} \\
+\frac{\zeta(2s)}{\zeta(s)}  &= \sum\limits_{n=1}^\infty{ \frac{\lambda(n)}{n^s} }
+                             = \prod_p{ \frac{1}{1+p^{-s}} }
+                               \text{ if } \sigma \gt 1 \\
+L(s,\chi)                   &= \sum\limits_{n=1}^\infty{ \frac{\chi(n)}{n^s} }
+                             = \prod_p{ \frac{1}{1 - \chi(p) p^{-s}} }
+                               \text{ if } \sigma \gt 1
+\end{align*}
+$$
+
+*Note.** If $\chi=\chi_1$, the principal character mod $k$, then $\chi_1(p)=0$ if $p|k$ and $\chi_1(p)=1$ if 
+$p \nmid k$, so the Euler product for $L(s,\chi_1)$ becomes
+
+$$
+L(s,\chi_1) = \prod_{p \nmid k}{ \frac{1}{1-p^{-s}} } 
+            = \prod_p{ \frac{1}{1-p^{-s}} } \cdot \prod_{p|k}{ (1-p^{-s}) }
+            = \zeta(s) \prod_{p|k} { (1-p^{-s}) }
+$$
+
+Thus the $L$-function $L(s,\chi_1)$ is equal to the zeta function $\zeta(s)$ multiplied by a finite number of factors.
+
 ## 11.6 The half-plane of convergence of a Dirichlet series
 
 ## 11.7 Analytic properties of Dirichlet series
