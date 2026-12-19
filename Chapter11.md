@@ -87,12 +87,12 @@ Example 4. The series $\sum{n^{-n} n^{-s}}$ converges absolutely for every $s$ s
 Assume that $\sum{ f(n) n^{-s}}$ converges absolutely for $\sigma \gt \sigma_a$ and let $F(s)$ denote the sum function 
 
 $$
-F(s) = \sum\limits_{n=1}^\infty{ \frac{f(n)}{n^{-s}} } \text{ for } \sigma \gt \sigma_a \qquad (4)
+F(s) = \sum\limits_{n=1}^\infty{ \frac{f(n)}{n^s} } \text{ for } \sigma \gt \sigma_a \qquad (4)
 $$
 
 This section derives some properties of $F(s)$. First we prove the following lemma.
 
-**Lemma 1** If $N \ge 1$ and $\sigma \ge c \ge \sigma_a$ we have
+**Lemma 1** If $N \ge 1$ and $\sigma \ge c \gt \sigma_a$ we have
 
 $$
 \left| \sum\limits_{n=N}^\infty{ f(n) n^{-s}} \right| \le N^{-(\sigma-c)}  \sum\limits_{n=N}^\infty{ f(n) n^{-c}}
@@ -253,7 +253,7 @@ where both series $F(s)=\sum{ f(n) n^{-s} }$ and $G(s)=\sum{ g(n) n^{-s} }$ conv
 and $G(s) = 1/F(s)$.
 
 EXAMPLE 3 Assume $F(s) = \sum{ f(n) n^{-s} }$ converges absolutely for $\sigma \gt \sigma_a$. If $f$ is completely 
-multiplicative and we have $f^{-1}(n) = mu(n)f(n)$. Since $|f^{-1}(n)| \le |f(n)|$ the series 
+multiplicative and we have $f^{-1}(n) = \mu(n)f(n)$. Since $|f^{-1}(n)| \le |f(n)|$ the series 
 $\sum{ \mu(n) f(n) n^{-s} }$ also converges absolutely for $\sigma \gt \sigma_a$ and we have
 
 $$
@@ -266,7 +266,7 @@ $$
 \sum\limits_{n=1}^\infty{ \frac{\mu(n)\chi(n)}{n^s} } = \frac{1}{L(s,\chi)} \text{ if } \sigma \gt 1
 $$
 
-EXAMPLE 4 Take $f(n)=$ and $g(n)=\varphi(n)$, Euler's totient. Since $\varphi(n) \le n$ the series 
+EXAMPLE 4 Take $f(n)=1$ and $g(n)=\varphi(n)$, Euler's totient. Since $\varphi(n) \le n$ the series 
 $\sum{ \varphi(n) n^{-s} }$ converges absolutely for $\sigma \gt 2$. Also $h(n) = \sum_{d|n}{ \varphi(d) } = n$ so (5) 
 gives us
 
