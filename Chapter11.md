@@ -407,7 +407,7 @@ $$
 It should be noted that the general term of the product in (8) is the Bell series $f_p(x)$ for the function $f$ with 
 $x=p^{-s}$. (See Section 2.16)
 
-EXAMPLES Taking $f(n)=1, \mu(n), \varphi(n), \sigma_\alpha(n), \lambda(n) \text{ and } \chi(n)$, respectively, we 
+EXAMPLES Taking $f(n)=1, \mu(n), \varphi(n), \sigma_\alpha(n), \lambda(n)$ and $\chi(n)$, respectively, we 
 obtain the following Euler products
 
 $$
