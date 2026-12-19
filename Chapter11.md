@@ -446,6 +446,125 @@ Thus the $L$-function $L(s,\chi_1)$ is equal to the zeta function $\zeta(s)$ mul
 
 ## 11.6 The half-plane of convergence of a Dirichlet series
 
+To prove the existence of a half-plane of convergence we use the following lemma.
+
+**Lemma 2** Let $s_0 = \sigma_0 + it_0$ and assume that the Dirichlet series $\sum{ f(n) n^{-s_0} }$ has bounded 
+partial sums, say
+
+$$
+\left| \sum\limits_{n \le x}{ f(n) n^{-s_0} } \right| \le M
+$$
+
+for all $x \ge 1$. Then for each $s$ with $\sigma \gt \sigma_0$ we have
+
+$$
+\left| \sum\limits_{a \lt n \le b}{ f(n) n^{-s} } \right| 
+    \le 2Ma^{\sigma_0-\sigma} \left( 1 + \frac{|s-s_0|}{\sigma-\sigma_0} \right) \qquad (9)
+$$
+
+PROOF. Let $a(n)=f(n)n^{-s_0}$ and let $A(x)=\sum_{n \le x}{ a(n) }$. Then $f(n)n^{-s}=a(n)n^{s_0-s}$ so we can apply 
+Theorem 4.2 (with $f(x)=x^{s_0-s}$) to obtain
+
+$$
+\sum\limits_{a \lt n \le b}{ f(n) n^{-s} } = A(b)b^{s_0-s} - A(a)a^{s_0-s} + (s-s_0) \int_a^b{ A(t)t^{s_0-s-1} dt}
+$$
+
+Since $|A(x)| \le M$ this gives us
+
+$$
+\begin{align*}
+\left| \sum\limits_{a \lt n \le b}{ f(n) n^{-s} } \right| 
+    & \le M b^{\sigma_0-\sigma} + M a^{\sigma_0-\sigma} + |s-s_0| M \int_a^b{ t^{\sigma_0-\sigma-1} dt } \\
+    & \le 2 M a^{\sigma_0-\sigma} 
+            + |s-s_0| M \left| \frac{b^{\sigma_0-\sigma}-a^{\sigma_0-\sigma}}{\sigma_0-\sigma} \right| \\
+    & \le 2 M a^{\sigma_0-\sigma} \left( 1 + \frac{|s-s_0|}{\sigma_0-\sigma} \right) \qquad \square
+\end{align*}
+$$
+
+EXAMPLES If the partial sums $\sum_{n \le x}{ f(n) }$ are bounded, Lemma 2 implies that $\sum{ f(n) n^{-s} }$ converges 
+for $\sigma \gt 0$,
+
+$$
+\left| \sum\limits_{a \lt n \le b}{ f(n) n^{-s} } \right| \le K a^{-\sigma}
+$$
+
+where $K$ is independent of $a$. Letting $a \to +\infty$ we find that $\sum{ f(n) n^{-s} } converges if $\sigma \gt 0$. 
+In particular, this shows that the Dirichlet series
+
+$$
+\sum\limits_{n=1}^\infty{ \frac{(-1)^n}{n^s} }
+$$
+
+converges for $\sigma \gt 0$ since $|\sum_{n \le x}{ (-1)^n }| \le 1$. Similarly, if $\chi$ is any non-principal 
+Dirichlet character mod $k$ we have $|\sum_{n \le x}{ \chi(n) }| \le \varphi(k)$ so 
+
+$$
+\sum\limits_{n=1}^\infty{ \frac{\chi(n)}{n^s} }
+$$
+
+converges for $\sigma \gt 0$. The same type of reasoning gives the following theorem.
+
+**Theorem 11.8** If the series $\sum{ f(n) n^{-s} }$ converges for $s=\sigma_0 + it_0$ then it also converges for all 
+$s$ with $\sigma \gt \sigma_0$. If it diverges for $s=\sigma_0 + it_0$ then it diverges for all $s$ with 
+$\sigma \lt \sigma_0$.
+
+PROOF. The second statement follows from the first. To prove the first statement, choose any $s$ with 
+$\sigma \gt \sigma_0$. Lemma 2 shows that
+
+$$
+\left| \sum\limits_{a \lt n \le b}{ f(n) n^{-s} } \right| \le K a^{\sigma_0-\sigma}
+$$
+
+where $K$ is independent of $a$. Since $a^{\sigma_0-\sigma} \to 0$ as $a \to +\infty$, the Cauchy condition shows that 
+$\sum{ f(n) n^{-s} }$ converges.
+
+**Theorem 11.9** If the series $\sum{ f(n) n^{-s} }$ does not converge everywhere or diverge everywhere, then there 
+exists a real number $\sigma_c$, called the abscissa of convergence, such that the series converges for all $s$ in the 
+half-plane $\sigma \gt \sigma_c$ and diverges for all $s$ in the half-plane $\sigma \lt \sigma_c$.
+
+PROOF. We argue as in the proof of Theorem 11.1, taking $\sigma_c$ to be the least upper bound of all $\sigma$ for 
+which $\sum{ f(n) n^{-s} }$ diverges.
+
+*Note.* If the series converges everywhere we define $\sigma_c = -\infty$, and if it converges nowhere we define 
+$\sigma_c = +\infty$.
+
+Since absolute converge implies convergence, we always have $\sigma_a \ge \sigma_c$. If $\sigma_a \gt \sigma_c$ there 
+is an infinite strip $\sigma_c \lt \sigma \lt \sigma_a$ in which the series converges conditionally (see Figure 11.1.) 
+The next theorem shows that the width of this strip does not exceed $1$. 
+
+![Figure 9.2](images/11.1.png)
+
+**Theorem 11.10** For any Dirichlet series with $\sigma_c$ finite we have
+
+$$
+0 \le \sigma_a-\sigma_c \le 1
+$$
+
+PROOF. It suffices to show that if $\sum{ f(n) n^{-s_0} }$ converges for some $s_0$ then it converges absolutely for 
+all $s$ with $\sigma \gt \sigma_0+1$. Let $A$ be an upper bound for the numbers $|f(n) n^{-s_0}|$. Then
+
+$$
+\left| \frac{f(n)}{n^s} \right| = \left| \frac{f(n)}{n^{s_0}} \right| \left| \frac{1}{n^{s-s_0}} \right| 
+                                \le \frac{A}{n^{\sigma-\sigma_0}}
+$$
+
+so $\sum{ |f(n) n^{-s}| }$ converges by comparison with $\sum{ n^{\sigma_0-\sigma} }$. $\square$
+
+EXAMPLE. The series
+
+$$
+\sum\limits_{n=1}^\infty{ \frac{(-1)^n}{n^s} }
+$$
+
+converges if $\sigma \gt 0$, but the convergence is absolute only if $\sigma \gt 1$. Therefore in this example 
+$\sigma_c = 0$ and $\sigma_a = 1$.
+
+Convergence properties of Dirichlet series can be compared with those of power series. Every power series has a disk of 
+convergence, whereas every Dirichlet series has a half-plane of convergence. For power series the interior of the disk 
+of convergence is also the domain of absolute convergence. For Dirichlet series the domain of absolute convergence may 
+be a proper subset of the domain of convergence. A power series represents an analytic function inside its disk of 
+convergence. We show next that a Dirichlet series represents an analytic function inside its half-plane of convergence.
+
 ## 11.7 Analytic properties of Dirichlet series
 
 ## 11.8 Dirichlet series with nonnegative coefficients
