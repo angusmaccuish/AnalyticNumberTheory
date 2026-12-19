@@ -532,7 +532,7 @@ Since absolute converge implies convergence, we always have $\sigma_a \ge \sigma
 is an infinite strip $\sigma_c \lt \sigma \lt \sigma_a$ in which the series converges conditionally (see Figure 11.1.) 
 The next theorem shows that the width of this strip does not exceed $1$. 
 
-![Figure 9.2](images/11.1.png)
+![Figure 11.1](images/11.1.png)
 
 **Theorem 11.10** For any Dirichlet series with $\sigma_c$ finite we have
 
@@ -567,6 +567,13 @@ convergence. We show next that a Dirichlet series represents an analytic functio
 
 ## 11.7 Analytic properties of Dirichlet series
 
+Analytic properties of Dirichlet series will be deduced from the following general theorem of complex function theory 
+which we state as a lemma.
+
+![Figure 11.2](images/11.2.png)
+
 ## 11.8 Dirichlet series with nonnegative coefficients
+
+![Figure 11.3](images/11.3.png)
 
 ## 11.9 Dirichlet series expressed as exponentials of Dirichlet series
