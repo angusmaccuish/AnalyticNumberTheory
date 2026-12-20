@@ -567,7 +567,102 @@ convergence. We show next that a Dirichlet series represents an analytic functio
 
 ## 11.7 Analytic properties of Dirichlet series
 
+Analytic properties of Dirichlet series will be deduced from the following general theorem of complex function theory 
+which we state as a lemma.
 
+**Lemma 3** Let $\{f_n\}$ be a sequence of functions analytic on an open subset $S$ of the complex plane, and assume 
+that $\{f_n\}$ converges uniformly on every compact subset of $S$ to a limit function $f$. Then $f$ is analytic on $S$ 
+and the sequence of derivatives $\{f'_n\}$ converges uniformly on every compact subset of $S$ to the derivative $f'$.
+
+PROOF. Since $f_n$ is analytic on $S$ we have Cauchy's integral formula
+
+$$
+f_n(a) = \frac{1}{2 \pi i} \int_{\partial{D}}{ \frac{f_n(z)}{z-a} dz }
+$$
+
+where $D$ is any compact disk in $S$, $\partial{D}$ is its positively oriented boundary, and $a$ is any interior point 
+of $D$. Because of uniform convergence we can pass to the limit under the integral sign and obtain
+
+$$
+f(a) = \frac{1}{2 \pi i} \int_{\partial{D}}{ \frac{f(z)}{z-a} dz }
+$$
+
+which implies that $f$ is analytic inside $D$. For the derivatives we have 
+
+$$
+f'_n(a) = \frac{1}{2 \pi i} \int_{\partial{D}}{ \frac{f_n(z)}{(z-a)^2} dz }
+\qquad \text{and} \qquad
+f'(a) = \frac{1}{2 \pi i} \int_{\partial{D}}{ \frac{f(z)}{(z-a)^2} dz }
+$$
+
+from which it follows easily that $f'_n(a) \to f'(a)$ uniformly on every compact subset of $S$ as $n \to \infty$. 
+$\square$
+
+To apply the lemma to Dirichlet series we show first that we have uniform convergence on compact subsets of the 
+half-plane of convergence.
+
+**Theorem 11.11** A Dirichlet series $\sum{ f(n) n^{-s} }$ converges uniformly on every compact subset lying interior 
+to the half-plane of convergence $\sigma \gt \sigma_c$.
+
+PROOF. It suffices to show that $\sum{ f(n) n^{-s} }$ converges uniformly on every compact rectangle 
+$R = [\alpha, \beta] \times [c, d]$ with $\alpha \gt \sigma_c$. To do this we use the estimate obtained in Lemma 2, 
+
+$$
+\left| \sum\limits_{a \lt n \le b}{ f(n) n^{-s} } \right| 
+    \le 2 M a^{\sigma_0-\sigma} \left( 1 + \frac{|s-s_0|}{\sigma-\sigma_0} \right) \qquad (10)
+$$
+
+where $s_0 = \sigma_0 + it_0$ is any point in the half-plane $\sigma \gt \sigma_c$ and $s$ is any point with 
+$\sigma \gt \sigma_0$. We choose $s_0 = \sigma_0$ where $\sigma_c \lt \sigma_0 \lt \alpha$. (See Figure 11.2.)
+
+![Figure 11.2](images/11.2.png)
+
+Then if $s \in R$ we have $\sigma - \sigma_0 \ge \alpha - \sigma_0$ and $|s-s_0| \lt C$ where $C$ is a constant 
+depending on $s_0$ and $R$ but not on $s$. Then (10) implies
+
+$$
+\left| \sum\limits_{a \lt n \le b}{ f(n) n^{-s} } \right| 
+    \le 2 M a^{\sigma_0-\alpha} \left( 1 + \frac{C}{\alpha-\sigma_0} \right) = B a^{\sigma_0 - \alpha}
+$$
+
+where $B$ is independent of $s$. Since $a^{\sigma_0 - \alpha} \to 0$ as $a \to +\infty$ the Cauchy condition for 
+uniform convergence is satisfied. $\square$
+
+**Theorem 11.12** The sum function $F(s) = \sum{ f(n) n^{-s} }$ of a Dirichlet series is analytic in its half-plane of 
+convergence $\sigma \gt \sigma_c$, and its derivative $F'(s)$ is represented in this half-plane by the Dirichlet series 
+
+$$
+F'(s) = - \sum\limits_{n=1}^\infty{ \frac{f(n) \log{n}}{n^s} } \qquad (11)
+$$
+
+obtained by differentiating term by term.
+
+PROOF. We apply Theorem 11.11 and Lemma 3 to the sequence of partial sums. $\square$
+
+*Notes.* The derived series in (11) has the same abscissa of convergence and the same abscissa of absolute convergence 
+as the series for $F(s)$. 
+
+Applying Theorem 11.12 repeatedly we find that the k-th derivative is given by 
+
+$$
+F^{(k)}(s) = (-1)^k \sum\limits_{n=1}^\infty{ \frac{f(n)(\log{n})^k}{n^s} } \text{ for } \sigma \gt \sigma_c
+$$
+
+EXAMPLES For $\sigma \gt 1$ we have
+
+$$
+\zeta'(s) = -\sum\limits_{n=1}^\infty{ \frac{\log{n}}{n^s} } \qquad (12)
+$$
+
+and
+
+$$
+-\frac{\zeta'(s)}{\zeta(s)} = \sum\limits_{n=1}^\infty{ \frac{\Lambda(n)}{n^s} } \qquad (13)
+$$
+
+Equation (12) follows by differentiating the series for the zeta function term by term, and (13) is obtained by 
+multiplying the two Dirichlet series $\sum{ \Lambda(n) n^{-s} }$ and $\sum{ n^{-s} }$ and using the identity 
+$\sum_{d|n}{ \Lambda(n) } = \log{n}$.
 
 ## 11.8 Dirichlet series with nonnegative coefficients
 
