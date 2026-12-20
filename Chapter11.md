@@ -433,7 +433,7 @@ L(s,\chi)                   &= \sum\limits_{n=1}^\infty{ \frac{\chi(n)}{n^s} }
 \end{align*}
 $$
 
-*Note.** If $\chi=\chi_1$, the principal character mod $k$, then $\chi_1(p)=0$ if $p|k$ and $\chi_1(p)=1$ if 
+*Note.* If $\chi=\chi_1$, the principal character mod $k$, then $\chi_1(p)=0$ if $p|k$ and $\chi_1(p)=1$ if 
 $p \nmid k$, so the Euler product for $L(s,\chi_1)$ becomes
 
 $$
@@ -488,7 +488,7 @@ $$
 \left| \sum\limits_{a \lt n \le b}{ f(n) n^{-s} } \right| \le K a^{-\sigma}
 $$
 
-where $K$ is independent of $a$. Letting $a \to +\infty$ we find that $\sum{ f(n) n^{-s} } converges if $\sigma \gt 0$. 
+where $K$ is independent of $a$. Letting $a \to +\infty$ we find that $\sum{ f(n) n^{-s} }$ converges if $\sigma \gt 0$. 
 In particular, this shows that the Dirichlet series
 
 $$
@@ -567,10 +567,7 @@ convergence. We show next that a Dirichlet series represents an analytic functio
 
 ## 11.7 Analytic properties of Dirichlet series
 
-Analytic properties of Dirichlet series will be deduced from the following general theorem of complex function theory 
-which we state as a lemma.
 
-![Figure 11.2](images/11.2.png)
 
 ## 11.8 Dirichlet series with nonnegative coefficients
 
