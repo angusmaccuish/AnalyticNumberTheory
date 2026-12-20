@@ -666,6 +666,59 @@ $\sum_{d|n}{ \Lambda(n) } = \log{n}$.
 
 ## 11.8 Dirichlet series with nonnegative coefficients
 
+Some functions which are defined by Dirichlet series in their half-plane of convergence $\sigma \gt \sigma_c$ can be 
+continued analytically beyond the line $\sigma = \sigma_c$. For example, in the next chapter we will show that the 
+Riemann zeta function $\zeta(s)$ can be continued analytically beyond the line $\sigma=1$ to a function which is 
+analytic for all $s$ except for a simple pole at $s=1$. Similarly, if $\chi$ is a non-principal Dirichlet character, 
+the $L$-function $L(s,\chi)$ can be continued an analytically beyond the line $\sigma = 1$ to an entire function 
+(analytic for all $s$). The singularity for the zeta function is explained by the following theorem of Landau which 
+deals with Dirichlet series having nonnegative coefficients.
+
+**Theorem 11.13** Let $F(s)$ be represented in the half-plane $\sigma \gt c$ by the Dirichlet series
+
+$$
+F(s) = \sum\limits_{n=1}^\infty{ \frac{f(n)}{n^s} } \qquad (14)
+$$
+
+where $c$ is finite, and assume that $f(n) \ge 0$ for all $n \ge n_0$. If $F(s)$ is analytic in some disk about the 
+point $s=c$, then the Dirichlet series converges in the half-plane $\sigma \gt c - \epsilon$ for some $\epsilon \gt 0$. 
+Consequently, if the Dirichlet series has a finite abscissa of convergence $\sigma_c$, then $F(s)$ has a singularity 
+on the real axis at the point $s = \sigma_c$.
+
+PROOF. Let $a=1+c$. Since $F$ is analytic at $a$ it can be represented by an absolutely convergent power series 
+expansion about $a$,
+
+$$
+F(s) = \sum\limits_{k=0}^\infty{ \frac{F^{(k)}(a)}{k!} (s-a)^k } \qquad (15)
+$$
+
+and the radius of convergence of this power series exceeds $1$ since $F$ is analytic at $c$. (See Figure 11.3.) By
+Theorem 11.12 the derivatives $F^{(k)}(a)$ can be determined by repeated differentiation of (14). This gives us
+
+$$
+F^{(k)}(a) = (-1)^k \sum\limits_{n=1}^\infty{ f(n) (\log{n})^k n^{-a} }
+$$
+
+so (15) can be rewritten as
+
+$$
+F(s) = \sum\limits_{k=0}^\infty{ \sum\limits_{n=1}^\infty{ \frac{(a-s)^k}{k!} f(n) (\log{n})^k n^{-a} } } \qquad (16)
+$$
+
+Since the radius of convergence exceeds $1$, this formula is valid for some real $s=c-\epsilon$ where $\epsilon \gt 0$
+(see Figure 11.3.) Then $a-s=1+\epsilon$ for this $s$ and the double series in (16) has nonnegative terms for 
+$n \gt n_0$. Therefore we can interchange the order of summation to obtain
+
+$$
+F(c-\epsilon) 
+    = \sum\limits_{n=1}^\infty{ \frac{f(n)}{n^a} \sum\limits_{k=0}^\infty{ \frac{\{(1+\epsilon) \log{n}\}^k}{k!} } }
+    = \sum\limits_{n=1}^\infty{ \frac{f(n)}{n^a} e^{(1+\epsilon) \log{n}} }
+    = \sum\limits_{n=1}^\infty{ \frac{f(n)}{n^{c-\epsilon}} }
+$$
+
+In other words, the Dirichlet series $\sum{ f(n) n^{-s} }$ converges for $s=c-\epsilon$, hence it also converges in the 
+half-plane $\sigma \gt c-\epsilon$. $\square$
+
 ![Figure 11.3](images/11.3.png)
 
 ## 11.9 Dirichlet series expressed as exponentials of Dirichlet series
