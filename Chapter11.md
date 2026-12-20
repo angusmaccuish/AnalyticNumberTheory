@@ -722,3 +722,126 @@ half-plane $\sigma \gt c-\epsilon$. $\square$
 ![Figure 11.3](images/11.3.png)
 
 ## 11.9 Dirichlet series expressed as exponentials of Dirichlet series
+
+A Dirichlet series $F(s) = \sum{ f(n) n^{-s} }$ which does not vanish identically has a half-plane in which it never 
+vanishes. The next theorem shows that in this half-plane $F(s)$ is the exponential of another Dirichlet series if 
+$f(1) \ne 0$.
+
+**Theorem 11.14** Let $F(s) = \sum{ f(n) n^{-s} }$ be absolutely convergent for $\sigma \gt \sigma_a$ and assume that 
+$f(1) \ne 0$. If $F(s) \ne 0$ for $\sigma \gt \sigma_0 \ge \sigma_a$, then for $\sigma \gt \sigma_0$ we have 
+
+$$
+F(s) = e^{G(s)}
+$$
+
+with
+
+$$
+G(s) = \log{f(1)} + \sum\limits_{n=2}^\infty{ \frac{(f' * f^{-1})(n)}{\log{n}} n^{-s} }
+$$
+
+where $f^{-1}$ is the Dirichlet inverse of $f$ and $f'(n) = f(n) \log{n}$
+
+*Note.* For complex $z \ne 0$, $\log{z}$ denotes that branch of the logarithm which is real when $z \gt 0$.
+
+PROOF. Since $F(s) \ne 0$ we can write $F(s) = e^{G(s)}$ for some function $G(s)$ which is analytic for 
+$\sigma \gt \sigma_0$. Differentiation gives us
+
+$$
+F'(s) = e^{G(s)} G'(s) = F(s) G(s)
+$$
+
+so $G'(s) = F'(s)/F(s)$. But
+
+$$
+F'(s) = -\sum\limits_{n=1}^\infty{ \frac{f(n) \log{n}}{n^s} } = -\sum\limits_{n=1}^\infty{ \frac{f'(n)}{n^s} }
+\qquad \text{and} \qquad \frac{1}{F(s)} = \sum\limits_{n=1}^\infty{ \frac{f^{-1}(n)}{n^s} }
+$$
+
+hence
+
+$$
+G'(s) = F'(s) \cdot \frac{1}{F(s)} = -\sum\limits_{n=2}^\infty{ \frac{(f' * f^{-1})(n)}{n^s} }
+$$
+
+Integration gives
+
+$$
+G(s) = C + \sum\limits_{n=2}^\infty{ \frac{(f' * f^{-1})(n)}{\log{n}} n^{-s} }
+$$
+
+where $C$ is a constant. Letting $\sigma \to +\infty$ we find $\lim_{\sigma \to \infty}{ G(\sigma + it) } = C$, hence 
+
+$$
+f(1) = \lim_{\sigma \to \infty}{ F(\sigma + it) } = e^C
+$$
+
+so $C=\log{f(1)}$. This completes the proof. The proof also shows that the series for $G(s)$ converges absolutely if 
+$\sigma \gt \sigma_0$. $\square$
+
+EXAMPLE 1 When $f(n)=1$ we have $f'(n)=\log{n}$ and $f^{-1}(n)=\mu(n)$ so 
+
+$$
+(f' * f^{-1})(n) = \sum\limits_{d|n}{ \log{d} \: \mu\left(\frac{n}{d}\right) } = \Lambda(n)
+$$
+
+Therefore if $\sigma \gt 1$ we have
+
+$$
+\zeta(s) = e^{G(s)} \qquad (17)
+$$
+
+where
+
+$$
+G(s) = \sum\limits_{n=2}^\infty{ \frac{\Lambda(n)}{\log{n}} n^{-s} }
+$$
+
+EXAMPLE 2 A similar argument shows that if $f$ is completely multiplicative and $F(s) = \sum{ f(n) n^{-s} }$ then in 
+the half-plane of absolute convergence $\sigma \gt \sigma_a$ we have
+
+$$
+F(s) = e^{G(s)}
+$$
+
+where
+
+$$
+G(s) = \sum\limits_{n=2}^\infty{ \frac{f(n) \Lambda(n)}{\log{n}} n^{-s} }
+$$
+
+since $(f' * f^{-1})(n) = \sum_{d|n}{ f(d) \log{d} \: \mu(n/d) f(n/d) } = f(n) \Lambda(n)$
+
+The formulas in the foregoing examples can also be deduced with the help of Euler products. For example, for the 
+Riemann zeta function we have
+
+$$
+\zeta(s) = \prod_p{ \frac{1}{1-p^{-s}} }
+$$
+
+Keep $s$ real, $s \gt 1$, so that $\zeta(s)$ is positive. Taking logarithms and using the power series 
+$-\log{(1-x)} = \sum{ x^m/m }$ we find
+
+$$
+\log{\zeta(s)} = -\sum\limits_p{ \log{(1-p^{-s})} }
+               = \sum\limits_p{ \sum\limits_{m=1}^\infty{ \frac{p^{-ms}}{m} } }
+               = \sum\limits_{n=1}^\infty{ \Lambda_1(n) n^{-s} }
+$$
+
+where
+
+$$
+\Lambda_1(n) = \begin{cases}
+                 \frac{1}{m} & \text{ if } n=p^m \text{ for some prime } p \\
+                 0           & \text{ otherwise }
+               \end{cases}
+$$
+
+But if $n=p^m$ then $\log{n} = m \log{p} = m \Lambda(n)$ so $1/m = \Lambda(n)/\log{n}$. Therefore 
+
+$$
+\log{\zeta(s)} = \sum\limits_{n=2}^\infty{ \frac{\Lambda(n)}{\log{n}} n^{-s} }
+$$
+
+which implies (17) for real $s \gt 1$. But each member of (17) is analytic in the half-plane $\sigma \gt 1$ so, by 
+analytic continuation, (17) also holds for $\sigma \gt 1$.
