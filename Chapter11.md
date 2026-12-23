@@ -310,7 +310,7 @@ $$
 Hence
 
 $$
-\sum\limits_{n=1}{ \frac{\lambda(n)}{n^s} } = \frac{\zeta(2s)}{\zeta(s)} \text{ if } \sigma \gt 1
+\sum\limits_{n=1}^\infty{ \frac{\lambda(n)}{n^s} } = \frac{\zeta(2s)}{\zeta(s)} \text{ if } \sigma \gt 1
 $$
 
 ## 11.5 Euler products
