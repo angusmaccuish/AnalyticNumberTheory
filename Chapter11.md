@@ -670,7 +670,7 @@ Some functions which are defined by Dirichlet series in their half-plane of conv
 continued analytically beyond the line $\sigma = \sigma_c$. For example, in the next chapter we will show that the 
 Riemann zeta function $\zeta(s)$ can be continued analytically beyond the line $\sigma=1$ to a function which is 
 analytic for all $s$ except for a simple pole at $s=1$. Similarly, if $\chi$ is a non-principal Dirichlet character, 
-the $L$-function $L(s,\chi)$ can be continued an analytically beyond the line $\sigma = 1$ to an entire function 
+the $L$-function $L(s,\chi)$ can be continued analytically beyond the line $\sigma = 1$ to an entire function 
 (analytic for all $s$). The singularity for the zeta function is explained by the following theorem of Landau which 
 deals with Dirichlet series having nonnegative coefficients.
 
