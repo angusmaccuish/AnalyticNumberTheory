@@ -302,7 +302,7 @@ so (5) gives us
 
 $$
 \zeta(s) \sum\limits_{n=1}^\infty \frac{\lambda(n)}{n^s} 
-    = \sum\limits_{\substack{n=1 \\ n = \text{ square }}} \frac{1}{n^s}
+    = \sum\limits_{\substack{n=1 \\ n = \text{square}}} \frac{1}{n^s}
     = \sum\limits_{m=1}^\infty{ \frac{1}{m^{2s}} }
     = \zeta(2s)
 $$
