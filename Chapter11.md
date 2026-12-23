@@ -707,7 +707,7 @@ $$
 
 Since the radius of convergence exceeds $1$, this formula is valid for some real $s=c-\epsilon$ where $\epsilon \gt 0$
 (see Figure 11.3.) Then $a-s=1+\epsilon$ for this $s$ and the double series in (16) has nonnegative terms for 
-$n \gt n_0$. Therefore we can interchange the order of summation to obtain
+$n \ge n_0$. Therefore we can interchange the order of summation to obtain
 
 $$
 F(c-\epsilon) 
