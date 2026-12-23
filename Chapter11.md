@@ -102,7 +102,7 @@ PROOF. We have
 
 $$
 \begin{align*}
-\left| \sum\limits_{n=N}^\infty{ f(n) n^{-s}} \right| & \le \sum\limits_{n=N}^\infty{ |f(n)| n^{-s}}
+\left| \sum\limits_{n=N}^\infty{ f(n) n^{-s}} \right| & \le \sum\limits_{n=N}^\infty{ |f(n)| n^{-\sigma}}
                                                         =   \sum\limits_{n=N}^\infty{ |f(n)| n^{-c} n^{-(\sigma-c)}} \\
                                                       & \le N^{-(\sigma-c)} \sum\limits_{n=N}^\infty{ |f(n)| n^{-c}}
 \end{align*}
