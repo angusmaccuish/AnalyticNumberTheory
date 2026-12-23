@@ -482,7 +482,7 @@ $$
 $$
 
 EXAMPLES If the partial sums $\sum_{n \le x}{ f(n) }$ are bounded, Lemma 2 implies that $\sum{ f(n) n^{-s} }$ converges 
-for $\sigma \gt 0$,
+for $\sigma \gt 0$. In fact, if we take $s_0 = \sigma_0 = 0$ in (9) we obtain, for $\sigma \gt 0$,
 
 $$
 \left| \sum\limits_{a \lt n \le b}{ f(n) n^{-s} } \right| \le K a^{-\sigma}
